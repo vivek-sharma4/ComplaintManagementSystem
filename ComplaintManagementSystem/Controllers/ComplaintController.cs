@@ -94,6 +94,18 @@ namespace ComplaintManagementSystem.Controllers
 
             await _context.SaveChangesAsync();
 
+            var history = new ComplaintHistory
+            {
+                ComplaintId = complaint.Id,
+                Action = "Complaint Created",
+                PerformedBy = User.Identity.Name,
+                CreatedDate = DateTime.Now
+            };
+
+            _context.ComplaintHistories.Add(history);
+
+            await _context.SaveChangesAsync();
+
             if (model.ImageFile != null)
             {
                 var imagePath =
@@ -116,11 +128,13 @@ namespace ComplaintManagementSystem.Controllers
 
         public async Task<IActionResult> Details(int id)
         {
-            var complaint = await _context.Complaints.Include(x => x.Category)
-                    .Include(x => x.Images)
-                    .Include(x => x.Comments)
-                    .ThenInclude(c => c.User)
-                    .FirstOrDefaultAsync(x => x.Id == id);
+            var complaint = await _context.Complaints
+                .Include(x => x.Category)
+                .Include(x => x.Images)
+                .Include(x => x.Comments)
+                .ThenInclude(c => c.User)
+                .Include(x => x.Histories)
+                .FirstOrDefaultAsync(x => x.Id == id);
 
             if (complaint == null)
                 return NotFound();

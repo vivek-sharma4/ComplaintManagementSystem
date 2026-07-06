@@ -181,6 +181,61 @@ Model.Images.Any())
 <a asp-action="Index"
    class="btn btn-secondary">
 
+    <div class="card mt-4">
+
+        <div class="card-header">
+            Complaint History
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.Histories != null &&
+                 Model.Histories.Any())
+            {
+                <table class="table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Performed By</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model.Histories
+                            .OrderByDescending(x => x.CreatedDate))
+                        {
+                            <tr>
+
+                                <td>@item.Action</td>
+
+                                <td>@item.PerformedBy</td>
+
+                                <td>
+                                    @item.CreatedDate.ToString(
+                                        "dd-MMM-yyyy hh:mm tt")
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    No history available.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
     Back To List
 
 </a>

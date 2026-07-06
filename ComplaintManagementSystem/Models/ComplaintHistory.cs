@@ -10,7 +10,6 @@
 
         public string PerformedBy { get; set; }
 
-        public DateTime CreatedDate
-        { get; set; }
+        public DateTime CreatedDate { get; set; }
     }
 }

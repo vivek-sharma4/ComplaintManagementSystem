@@ -15,7 +15,7 @@ namespace ComplaintManagementSystem.Data
         public DbSet<ComplaintCategory> ComplaintCategories { get; set; }
         public DbSet<ComplaintComment> ComplaintComments { get; set; }
         public DbSet<ComplaintImage> ComplaintImages { get; set; }
-
+        public DbSet<ComplaintHistory> ComplaintHistories { get; set; }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);

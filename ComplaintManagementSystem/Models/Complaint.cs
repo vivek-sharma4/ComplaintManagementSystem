@@ -36,6 +36,7 @@ namespace ComplaintManagementSystem.Models
         public ICollection<ComplaintComment>? Comments { get; set; }
 
         public ICollection<ComplaintImage>? Images { get; set; }
+        public ICollection<ComplaintHistory>? Histories { get; set; }
         public string? AssignedAdminId { get; set; }
 
         [ForeignKey(nameof(AssignedAdminId))]

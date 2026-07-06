@@ -195,6 +195,35 @@ namespace ComplaintManagementSystem.Migrations
                     b.ToTable("ComplaintComments");
                 });
 
+            modelBuilder.Entity("ComplaintManagementSystem.Models.ComplaintHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ComplaintId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PerformedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ComplaintId");
+
+                    b.ToTable("ComplaintHistories");
+                });
+
             modelBuilder.Entity("ComplaintManagementSystem.Models.ComplaintImage", b =>
                 {
                     b.Property<int>("Id")
@@ -395,6 +424,15 @@ namespace ComplaintManagementSystem.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("ComplaintManagementSystem.Models.ComplaintHistory", b =>
+                {
+                    b.HasOne("ComplaintManagementSystem.Models.Complaint", null)
+                        .WithMany("Histories")
+                        .HasForeignKey("ComplaintId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("ComplaintManagementSystem.Models.ComplaintImage", b =>
                 {
                     b.HasOne("ComplaintManagementSystem.Models.Complaint", "Complaint")
@@ -465,6 +503,8 @@ namespace ComplaintManagementSystem.Migrations
             modelBuilder.Entity("ComplaintManagementSystem.Models.Complaint", b =>
                 {
                     b.Navigation("Comments");
+
+                    b.Navigation("Histories");
 
                     b.Navigation("Images");
                 });
