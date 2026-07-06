@@ -1,160 +1,93 @@
 ﻿@model ComplaintManagementSystem.ViewModels.DashboardViewModel
 
-<h2 class="mb-4">
-    Complaint Management Dashboard
-</h2>
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="mb-4">Dashboard</h2>
 
 <div class="row">
-    <div class="col-md-4 mb-3">
 
-        <div class="card bg-primary text-white">
-
-            <div class="card-body">
-
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-primary shadow">
+            <div class="card-body text-center">
                 <h5>Total Complaints</h5>
-
-                <h2>
-                    @Model.TotalComplaints
-                </h2>
-
+                <h2>@Model.TotalComplaints</h2>
             </div>
-
         </div>
-
     </div>
 
-    <div class="col-md-4 mb-3">
-
-        <div class="card bg-warning text-dark">
-
-            <div class="card-body">
-
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-warning shadow">
+            <div class="card-body text-center">
                 <h5>Open Complaints</h5>
-
-                <h2>
-                    @Model.OpenComplaints
-                </h2>
-
+                <h2>@Model.OpenComplaints</h2>
             </div>
-
         </div>
-
     </div>
 
-    <div class="col-md-4 mb-3">
-
-        <div class="card bg-info text-white">
-
-            <div class="card-body">
-
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-info shadow">
+            <div class="card-body text-center">
                 <h5>In Progress</h5>
-
-                <h2>
-                    @Model.InProgressComplaints
-                </h2>
-
+                <h2>@Model.InProgressComplaints</h2>
             </div>
-
         </div>
-
     </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-success shadow">
+            <div class="card-body text-center">
+                <h5>Resolved</h5>
+                <h2>@Model.ResolvedComplaints</h2>
+            </div>
+        </div>
+    </div>
+
 </div>
 
 <div class="row">
-    <div class="col-md-4 mb-3">
-
-        <div class="card bg-success text-white">
-
-            <div class="card-body">
-
-                <h5>Resolved Complaints</h5>
-
-                <h2>
-                    @Model.ResolvedComplaints
-                </h2>
-
-            </div>
-
-        </div>
-
-    </div>
 
     <div class="col-md-4 mb-3">
-
-        <div class="card bg-secondary text-white">
-
-            <div class="card-body">
-
+        <div class="card text-white bg-secondary shadow">
+            <div class="card-body text-center">
                 <h5>Closed Complaints</h5>
-
-                <h2>
-                    @Model.ClosedComplaints
-                </h2>
-
+                <h2>@Model.ClosedComplaints</h2>
             </div>
-
         </div>
-
     </div>
 
     <div class="col-md-4 mb-3">
-
-        <div class="card bg-danger text-white">
-
-            <div class="card-body">
-
-                <h5>Critical Complaints</h5>
-
-                <h2>
-                    @Model.CriticalComplaints
-                </h2>
-
+        <div class="card text-white bg-danger shadow">
+            <div class="card-body text-center">
+                <h5>High Priority</h5>
+                <h2>@Model.HighPriorityComplaints</h2>
             </div>
-
         </div>
-
     </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card text-white bg-dark shadow">
+            <div class="card-body text-center">
+                <h5>Critical Complaints</h5>
+                <h2>@Model.CriticalComplaints</h2>
+            </div>
+        </div>
+    </div>
+
 </div>
 
-<div class="row">
-    <div class="col-md-6 mb-3">
+<div class="mt-4">
+    <a asp-controller="Complaint"
+       asp-action="Create"
+       class="btn btn-success">
+        Raise New Complaint
+    </a>
 
-        <div class="card border-warning">
+    <a asp-controller="Complaint"
+       asp-action="Index"
+       class="btn btn-primary">
+        View Complaints
+    </a>
 
-            <div class="card-body">
-
-                <h5>
-                    High Priority Complaints
-                </h5>
-
-                <h2 class="text-warning">
-                    @Model.HighPriorityComplaints
-                </h2>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-md-6 mb-3">
-
-        <div class="card border-primary">
-
-            <div class="card-body">
-
-                <h5>
-                    Total Active Complaints
-                </h5>
-
-                <h2 class="text-primary">
-                    @(Model.OpenComplaints +
-                      Model.InProgressComplaints)
-                </h2>
-
-            </div>
-
-        </div>
-
-    </div>
 </div>

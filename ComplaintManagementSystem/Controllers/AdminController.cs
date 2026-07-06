@@ -36,7 +36,7 @@ namespace ComplaintManagementSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Resolve(int id, string resolutionComment)
         {
-            var complaint =await _context.Complaints.FindAsync(id);
+            var complaint = await _context.Complaints.FindAsync(id);
 
             if (complaint == null)
                 return NotFound();
@@ -46,6 +46,15 @@ namespace ComplaintManagementSystem.Controllers
             complaint.ResolutionComment = resolutionComment;
 
             complaint.UpdatedDate = DateTime.Now;
+
+            _context.ComplaintHistories.Add(
+                new ComplaintHistory
+                {
+                    ComplaintId = complaint.Id,
+                    Action = "Complaint Resolved",
+                    PerformedBy = User.Identity.Name,
+                    CreatedDate = DateTime.Now
+                });
 
             await _context.SaveChangesAsync();
 
@@ -61,11 +70,20 @@ namespace ComplaintManagementSystem.Controllers
 
             complaint.Status = ComplaintStatus.Closed;
 
+            _context.ComplaintHistories.Add(
+                new ComplaintHistory
+                {
+                    ComplaintId = complaint.Id,
+                    Action = "Complaint Closed",
+                    PerformedBy = User.Identity.Name,
+                    CreatedDate = DateTime.Now
+                });
+
             await _context.SaveChangesAsync();
 
             return RedirectToAction(nameof(Complaints));
         }
-        public async Task<IActionResult>MarkInProgress(int id)
+        public async Task<IActionResult> MarkInProgress(int id)
         {
             var complaint = await _context.Complaints.FindAsync(id);
 
@@ -75,6 +93,15 @@ namespace ComplaintManagementSystem.Controllers
             complaint.Status = ComplaintStatus.InProgress;
 
             complaint.UpdatedDate = DateTime.Now;
+
+            _context.ComplaintHistories.Add(
+                new ComplaintHistory
+                {
+                    ComplaintId = complaint.Id,
+                    Action = "Marked In Progress",
+                    PerformedBy = User.Identity.Name,
+                    CreatedDate = DateTime.Now
+                });
 
             await _context.SaveChangesAsync();
 
