@@ -1,0 +1,118 @@
+﻿@model ComplaintManagementSystem.ViewModels.ComplaintCreateViewModel
+@using ComplaintManagementSystem.Models
+
+<h2>Create Complaint</h2>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-action="Create"
+      method="post"
+      enctype="multipart/form-data">
+
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+
+        <input asp-for="Title" class="form-control" />
+
+        <span asp-validation-for="Title"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description"
+               class="form-label"></label>
+
+        <textarea asp-for="Description"
+                  class="form-control"
+                  rows="4"></textarea>
+
+        <span asp-validation-for="Description"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Priority"
+               class="form-label"></label>
+
+        <select asp-for="Priority"
+                class="form-select">
+
+            <option value="1">Low</option>
+            <option value="2">Medium</option>
+            <option value="3">High</option>
+            <option value="4">Critical</option>
+
+        </select>
+
+        <span asp-validation-for="Priority"
+              class="text-danger"></span>
+    </div>
+
+    @* <div class="mb-3">
+
+        <label asp-for="CategoryId"
+               class="form-label">
+            Category
+        </label>
+
+        <select asp-for="CategoryId"
+                asp-items="Html.GetEnumSelectList<CategoryType>()"
+                class="form-select">
+        </select>
+
+        <span asp-validation-for="CategoryId"
+              class="text-danger"></span>
+
+    </div> *@
+    <div class="mb-3">
+
+        <label asp-for="CategoryId"
+               class="form-label">
+            Category
+        </label>
+
+        <select asp-for="CategoryId"
+                asp-items="Model.Categories"
+                class="form-select">
+
+            <option value="">
+                Select Category
+            </option>
+
+        </select>
+
+        <span asp-validation-for="CategoryId"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label asp-for="ImageFile"
+               class="form-label"></label>
+
+        <input asp-for="ImageFile"
+               type="file"
+               class="form-control"
+               accept=".jpg,.jpeg,.png" />
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Submit Complaint
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+</form>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

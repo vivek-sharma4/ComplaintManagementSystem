@@ -1,0 +1,158 @@
+﻿@model IEnumerable<ComplaintManagementSystem.Models.Complaint>
+
+<h2>Manage Complaints</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Title</th>
+
+            <th>User</th>
+
+            <th>Priority</th>
+
+            <th>Status</th>
+
+            <th>Resolution</th>
+
+            <th>Created Date</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @if (Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.Title</td>
+
+                    <td>@item.User?.FullName</td>
+
+                    <td>@item.Priority</td>
+
+                    <td>
+
+                        @if (item.Status ==
+                        ComplaintManagementSystem.Models.ComplaintStatus.Open)
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Open
+                            </span>
+                        }
+                        else if (item.Status ==
+                        ComplaintManagementSystem.Models.ComplaintStatus.InProgress)
+                        {
+                            <span class="badge bg-info">
+                                In Progress
+                            </span>
+                        }
+                        else if (item.Status ==
+                        ComplaintManagementSystem.Models.ComplaintStatus.Resolved)
+                        {
+                            <span class="badge bg-success">
+                                Resolved
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                Closed
+                            </span>
+                        }
+
+                    </td>
+
+                    <td>
+
+                        @(string.IsNullOrEmpty(
+                            item.ResolutionComment)
+                            ? "-"
+                            : item.ResolutionComment)
+
+                    </td>
+
+                    <td>
+                        @item.CreatedDate
+                        .ToString("dd-MMM-yyyy")
+                    </td>
+
+                    <td>
+
+                        @if (item.Status ==
+                        ComplaintManagementSystem.Models.ComplaintStatus.Open)
+                        {
+                            <a asp-action="MarkInProgress"
+                               asp-route-id="@item.Id"
+                               class="btn btn-warning btn-sm">
+
+                                In Progress
+
+                            </a>
+                        }
+
+                        @if (item.Status ==
+                        ComplaintManagementSystem.Models.ComplaintStatus.Open
+                        ||
+                        item.Status ==
+                        ComplaintManagementSystem.Models.ComplaintStatus.InProgress)
+                        {
+                            <a asp-action="Resolve"
+                               asp-route-id="@item.Id"
+                               class="btn btn-success btn-sm">
+
+                                Resolve
+
+                            </a>
+                        }
+
+                        @if (item.Status ==
+                        ComplaintManagementSystem.Models.ComplaintStatus.Resolved)
+                        {
+                            <a asp-action="Close"
+                               asp-route-id="@item.Id"
+                               class="btn btn-danger btn-sm">
+
+                                Close
+
+                            </a>
+                        }
+
+                        <a asp-controller="Complaint"
+                           asp-action="Details"
+                           asp-route-id="@item.Id"
+                           class="btn btn-info btn-sm">
+
+                            View
+
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+
+                <td colspan="7"
+                    class="text-center text-danger">
+
+                    No complaints found.
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+</table>

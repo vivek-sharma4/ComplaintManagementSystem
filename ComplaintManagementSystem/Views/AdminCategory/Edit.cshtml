@@ -1,0 +1,31 @@
+﻿@model ComplaintManagementSystem.ViewModels.CategoryViewModel
+
+<h2>Edit Category</h2>
+
+<form asp-action="Edit" method="post">
+
+    @Html.AntiForgeryToken()
+
+    <input asp-for="Id" type="hidden" />
+
+    <div class="mb-3">
+
+        <label asp-for="Name"></label>
+
+        <input asp-for="Name"
+               class="form-control" />
+
+        <span asp-validation-for="Name"
+              class="text-danger">
+        </span>
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+
+        Update
+
+    </button>
+
+</form>

@@ -1,0 +1,77 @@
+﻿@model ComplaintManagementSystem.Models.Complaint
+
+<h2>Resolve Complaint</h2>
+
+<div class="card">
+    <div class="card-header">
+
+        Complaint Information
+
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            <strong>Title :</strong>
+            @Model.Title
+        </p>
+
+        <p>
+            <strong>Description :</strong>
+            @Model.Description
+        </p>
+
+        <p>
+            <strong>Status :</strong>
+            @Model.Status
+        </p>
+
+        <p>
+            <strong>Priority :</strong>
+            @Model.Priority
+        </p>
+
+    </div>
+</div>
+
+<br />
+
+<form asp-action="Resolve"
+      method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden"
+           name="id"
+           value="@Model.Id" />
+
+    <div class="mb-3">
+
+        <label class="form-label">
+
+            Resolution Comment
+
+        </label>
+
+        <textarea name="resolutionComment"
+                  class="form-control"
+                  rows="5"
+                  required
+                  placeholder="Enter resolution details...">
+    </textarea>
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+
+        Resolve Complaint
+
+    </button>
+
+    <a asp-action="Complaints"
+       class="btn btn-secondary">
+
+        Cancel
+
+    </a>
+</form>
