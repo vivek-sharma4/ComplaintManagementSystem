@@ -15,11 +15,13 @@ namespace ComplaintManagementSystem.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly FileUploadService _fileService;
+        private readonly EmailService _emailService;
 
-        public ComplaintController(ApplicationDbContext context, FileUploadService fileService)
+        public ComplaintController(ApplicationDbContext context, FileUploadService fileService, EmailService emailService)
         {
             _context = context;
             _fileService = fileService;
+            _emailService = emailService;
         }
 
         public async Task<IActionResult> Index()
@@ -93,6 +95,32 @@ namespace ComplaintManagementSystem.Controllers
             _context.Complaints.Add(complaint);
 
             await _context.SaveChangesAsync();
+
+            var currentUser =
+                await _context.Users
+                    .FirstOrDefaultAsync(x => x.Id == userId);
+
+            if (currentUser != null)
+            {
+                await _emailService.SendEmailAsync(
+                    currentUser.Email,
+                    "Complaint Submitted Successfully",
+                    $@"
+                    <h2>Complaint Submitted</h2>
+
+                    <p>
+                        Your complaint has been registered successfully.
+                    </p>
+
+                    <b>Title:</b> {complaint.Title}
+                    <br/>
+
+                    <b>Status:</b> Open
+                    <br/><br/>
+
+                    Thank you for using Complaint Management System.
+                    ");
+            }
 
             if (model.ImageFile != null)
             {

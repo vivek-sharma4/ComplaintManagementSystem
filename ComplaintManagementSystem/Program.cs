@@ -30,6 +30,8 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 builder.Services.AddScoped<FileUploadService>();
 builder.Services.AddScoped<ComplaintService>();
+builder.Services.Configure<EmailSettings>(
+    builder.Configuration.GetSection("EmailSettings"));
 builder.Services.AddScoped<EmailService>();
 
 var app = builder.Build();
